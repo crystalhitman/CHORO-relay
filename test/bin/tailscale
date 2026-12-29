@@ -1,0 +1,9 @@
+#!/bin/sh
+S=$FAKE_ARGS.login
+case $1 in
+status) [ -f $S ] && echo '{"BackendState":"Running"}' || echo '{"BackendState":"NeedsLogin"}'; exit 0;;
+up) echo "To authenticate, visit:"; echo; echo "	https://login.tailscale.com/a/abc123"; sleep 0.3; touch $S; exit 0;;
+esac
+echo "http://127.0.0.1:$2" > "$FAKE_ARGS"
+echo "To enable, visit:"; echo "         https://login.tailscale.com/f/funnel?node=abc"; sleep 0.3
+echo "Available on the internet:"; echo; echo "https://my-pc.tail1234.ts.net/"; echo "|-- proxy http://127.0.0.1:$2"; exec sleep 60

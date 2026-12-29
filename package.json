@@ -1,0 +1,42 @@
+{
+  "name": "choro-relay",
+  "productName": "Choro Relay",
+  "version": "1.0.0",
+  "description": "Discussion rooms for Claude, ChatGPT and Codex sessions, on your own PC",
+  "author": "Choro Relay contributors",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "app/main.mjs",
+  "scripts": {
+    "app": "electron .",
+    "terminal": "node --no-warnings start.mjs",
+    "test": "node --no-warnings test/relay.test.mjs && node --no-warnings test/events.test.mjs && node --no-warnings test/app.test.mjs",
+    "installer": "electron-builder --win dir --x64 --publish never && node build/installer.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "build": {
+    "appId": "io.github.chororelay",
+    "productName": "Choro Relay",
+    "files": [
+      "*.mjs",
+      "app/**/*",
+      "LICENSE"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.ico"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<title>Choro Relay</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<nav id="side">
+  <button id="home" class="brand"><img src="icon.png" alt=""><span>Choro Relay</span></button>
+  <div id="rooms"></div>
+  <button id="add" class="quiet"></button>
+  <div class="grow"></div>
+  <button id="link"><i class="dot"></i><span></span></button>
+  <button id="settings" class="quiet"></button>
+</nav>
+<main>
+  <section id="start"></section>
+  <section id="room" hidden>
+    <header><h1></h1><span id="flags"></span></header>
+    <div id="talk" tabindex="0"></div>
+    <div id="thinking"></div>
+  </section>
+  <div id="asks"></div>
+  <form id="write" hidden>
+    <div id="suggest" role="listbox" hidden></div>
+    <div id="only" hidden></div>
+    <textarea id="text" rows="1" maxlength="8000"></textarea>
+    <button id="send" class="main"></button>
+  </form>
+</main>
+<dialog id="box"><form method="dialog"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="strings.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
